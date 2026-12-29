@@ -17,7 +17,8 @@ Then visit `http://localhost:8000/` from the repository root.
 - Nine pigments, full/half/quarter drops, 10-drop capacity, undo, clear, proportional reduction, manual mixing and local auto-match search.
 - A deterministic three-channel Kubelka–Munk-inspired K/S approximation; it is an educational visual approximation, not spectrophotometry or a laboratory paint model.
 - CIELAB conversion and CIE76 Delta E scoring, with score mapping `100 × exp(−ΔE76 / 44)` and local pigment-adjustment suggestions.
-- Deterministic daily target, custom HEX/native color target, random practice target, and local challenge streak tracking.
+- Daily matching with three deterministic targets, a 12-family Endless practice mode, custom HEX/native-color targets, and target-to-mixture comparison.
+- Blend-uniformity progress, manual or automatic stirring, scoring gated at 80%, and local streak tracking. This is a single-player experience; Friends/live multiplayer is intentionally out of scope.
 - 72 curated atlas colors across 12 categories, searchable and filterable; users can favorite colors.
 - Local image upload and pixel sampling for JPG, PNG and WebP; image processing happens in the browser and files are not uploaded.
 - Mixture favorites, JSON export/import, bilingual navigation, RTL/LTR, dark mode, keyboard undo, local persistence, and offline shell caching.
