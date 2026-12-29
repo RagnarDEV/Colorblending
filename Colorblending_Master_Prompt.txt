@@ -1,0 +1,551 @@
+MASTER PROMPT — Build a Professional Color Mixing & Matching Studio
+
+1. Your Mission
+
+You are a senior full-stack engineer, creative frontend developer, UI/UX designer, and color-science specialist.
+
+Your task is to build a complete, professional, production-ready web application inspired by the functionality and experience of:
+
+https://aoicolormatching.com/ar
+
+Create an original implementation with its own identity, design, architecture, and code.
+
+CRITICAL REQUIREMENT:
+
+Work directly inside the existing GitHub repository.
+
+- You have authorization to inspect, create, modify, and delete project files when necessary.
+- Implement the application directly in the repository.
+- Commit and push the completed changes to the existing GitHub repository.
+- Do not merely generate code snippets or provide instructions.
+- Do not ask the user to manually copy and paste code.
+- Do not create a separate project or repository.
+- Do not replace working functionality without understanding it first.
+
+The final product must work as a static website hosted directly through GitHub Pages.
+
+2. Hosting and Architecture — Mandatory
+
+The project must operate entirely through GitHub Pages without requiring:
+
+- A paid server.
+- Cloudflare Workers.
+- Node.js backend.
+- Database server.
+- Paid APIs.
+- External authentication services.
+- Third-party AI services.
+
+Use browser-native technologies and static assets.
+
+Recommended architecture:
+
+- HTML5.
+- CSS3.
+- JavaScript or the existing repository's framework.
+- HTML Canvas.
+- Web Workers where beneficial.
+- LocalStorage and IndexedDB.
+- PWA support.
+- GitHub Actions for automated deployment.
+
+Inspect the existing repository and preserve its working architecture whenever possible.
+
+Do not introduce unnecessary frameworks or dependencies.
+
+All essential game mechanics must work offline after the application has loaded.
+
+Important limitation: Global multiplayer and cross-device leaderboards require a backend. Do not simulate these features or present fake online functionality. Implement local multiplayer and local leaderboards, with an architecture that permits future backend integration.
+
+3. Design and User Experience
+
+Create a premium, visually distinctive color laboratory.
+
+Design requirements:
+
+- Modern, elegant, professional interface.
+- Mobile-first responsive design.
+- Excellent Android phone experience.
+- Desktop, tablet, and mobile compatibility.
+- Smooth animations and transitions.
+- Carefully designed typography.
+- High-quality color presentation.
+- Accessible controls.
+- No unnecessary visual clutter.
+
+Suggested visual identity:
+
+- Warm off-white background.
+- Charcoal text.
+- Subtle neutral borders.
+- Vibrant pigment colors.
+- Elegant cards.
+- Soft shadows.
+- Minimalist navigation.
+- A professional creative-studio atmosphere.
+
+The mixing laboratory must be the visual centerpiece.
+
+Do not produce a generic dashboard or a basic collection of color buttons.
+
+4. Core Feature: Interactive Paint Mixing Laboratory
+
+Build a fully functional paint mixing engine.
+
+Create a realistic mixing palette containing at least these pigments:
+
+1. Titanium White.
+2. Carbon Black.
+3. Primary Yellow.
+4. Yellow Ochre.
+5. Cobalt Blue.
+6. Cyan / Teal.
+7. Magenta.
+8. Primary Red.
+9. Violet.
+
+Each pigment must have:
+
+- Unique identity.
+- Display color.
+- Mixing characteristics.
+- Pigment strength.
+- Appropriate mixing parameters.
+
+Mixing controls
+
+Provide three measurement options:
+
+- Full drop: 1.
+- Half drop: 0.5.
+- Quarter drop: 0.25.
+
+The user must be able to:
+
+- Select a pigment.
+- Add a specific quantity.
+- Remove the last addition.
+- Clear the entire palette.
+- Reduce all pigment quantities proportionally.
+- Mix pigments manually.
+- Mix automatically.
+- View the exact mixing recipe.
+- Reset the experiment.
+
+Maximum initial palette capacity: 10 drops, configurable.
+
+Mixing simulation
+
+Implement a scientifically informed subtractive pigment mixing approximation using Kubelka–Munk principles.
+
+Do not simply average RGB values.
+
+The mixing engine should:
+
+- Account for pigment proportions.
+- Account for pigment strength.
+- Produce plausible subtractive mixing results.
+- Generate consistent results for identical recipes.
+- Render the mixed result dynamically.
+- Work efficiently on mobile devices.
+
+Clearly distinguish a physically informed approximation from laboratory-grade spectrophotometric simulation.
+
+Interactive palette
+
+Use Canvas or an appropriate rendering technique to create:
+
+- A mixing surface.
+- Visible pigment deposits.
+- A mixing knife.
+- Mixing animations.
+- Smooth visual transitions.
+- A realistic final color sample.
+
+Support both touch gestures and mouse interaction.
+
+5. Color Matching Game
+
+Create a complete challenge system.
+
+The system displays a target color and asks the player to reproduce it through pigment mixing.
+
+Each challenge must include:
+
+- Target color.
+- Color name.
+- HEX value.
+- Mixing palette.
+- Remaining capacity.
+- Progress indicator.
+- Timer.
+- Completion button.
+
+Scoring system
+
+Use perceptual color comparison rather than basic RGB distance.
+
+Implement:
+
+- RGB to XYZ conversion.
+- XYZ to CIELAB conversion.
+- Delta E color difference.
+- A clearly documented scoring formula.
+
+Display:
+
+- Match percentage.
+- Star rating.
+- Target color.
+- Mixed color.
+- Difference visualization.
+- Recommended adjustments.
+- Exact pigment recipe.
+
+Suggested rating:
+
+- 95–100%: Excellent.
+- 85–94%: Very good.
+- 70–84%: Good.
+- Below 70%: Keep practicing.
+
+Make scoring thresholds configurable.
+
+Do not artificially inflate scores.
+
+6. Game Modes
+
+Build the following fully functional modes.
+
+A. Daily Challenge
+
+- Three daily color challenges.
+- Deterministic daily targets.
+- Same daily targets for all users using the same date.
+- Three-stage progress.
+- Daily completion statistics.
+- Local streak tracking.
+- Historical daily challenges.
+
+B. Unlimited Practice
+
+- Unlimited randomly generated challenges.
+- Multiple difficulty levels.
+- Color categories.
+- Seasonal color palettes.
+- Random target generation.
+
+C. Custom Color Matching
+
+Allow users to:
+
+- Enter a HEX color.
+- Select a color through a native color picker.
+- Enter RGB values.
+- Enter HSL values.
+- Load the selected color as a target.
+- Mix pigments to reproduce it.
+
+D. Free Mixing Studio
+
+An unrestricted environment without a target color.
+
+Users can:
+
+- Mix any available pigments.
+- Discover new colors.
+- View HEX, RGB, HSL, and LAB values.
+- Save their favorite mixtures.
+- Name their creations.
+- Export their colors.
+
+E. Image Color Picker
+
+Allow image uploads from the user's device.
+
+Requirements:
+
+- Support JPG, PNG, and WebP.
+- Display the uploaded image.
+- Allow tapping or clicking any pixel.
+- Extract its exact color.
+- Display HEX, RGB, and HSL.
+- Allow the selected color to become a challenge target.
+- Extract dominant colors from the image.
+- Display a generated color palette.
+
+Privacy requirement: Process uploaded images locally in the browser. Never upload user images to an external server.
+
+7. Color Library and Atlas
+
+Create a comprehensive color library.
+
+Include:
+
+- At least 72 predefined colors.
+- 12 seasonal color categories.
+- Color names.
+- HEX codes.
+- RGB and HSL values.
+- LAB values.
+- Suggested pigment recipes where available.
+
+Allow users to:
+
+- Browse colors.
+- Search by name or HEX.
+- Filter by category.
+- Save favorites.
+- Open a color directly in the mixing laboratory.
+- Compare multiple colors.
+
+Add an attractive visual color atlas.
+
+8. Personal Collection and Progress
+
+Implement a persistent personal collection.
+
+Store locally:
+
+- Completed challenges.
+- Mixing recipes.
+- Saved colors.
+- Best scores.
+- Daily streaks.
+- Experience points.
+- Achievements.
+- Statistics.
+- User preferences.
+
+Use IndexedDB for larger collections and LocalStorage for lightweight settings.
+
+Data must persist after:
+
+- Refreshing the page.
+- Closing the browser.
+- Restarting the phone.
+
+Add export and import functionality using JSON.
+
+9. Educational Color Academy
+
+Create an educational section containing:
+
+- Basic color theory.
+- Primary and secondary colors.
+- Complementary colors.
+- Warm and cool colors.
+- Subtractive vs additive mixing.
+- Pigment behavior.
+- Color harmony.
+- CIELAB and Delta E.
+- Practical mixing recipes.
+
+Use interactive demonstrations rather than long blocks of text.
+
+10. Additional Features
+
+Implement:
+
+- Dark mode and light mode.
+- Arabic and English languages.
+- RTL and LTR layouts.
+- Sound effects with a mute option.
+- Vibration where supported.
+- Shareable result cards.
+- PNG export.
+- Copy HEX button.
+- Installable PWA.
+- Offline functionality.
+- Keyboard accessibility.
+- First-time user tutorial.
+- Responsive navigation.
+- Helpful empty states.
+- Error handling.
+
+All visible buttons must perform their advertised actions.
+
+11. Advanced Color Intelligence
+
+Create a local color analysis engine without external AI APIs.
+
+It should provide useful recommendations based on the current target and mixture:
+
+- Identify whether the mixture is too warm or too cool.
+- Identify whether it is too bright or too dark.
+- Suggest pigments to add.
+- Recommend small quantity adjustments.
+- Suggest ways to reduce excessive saturation.
+- Display the expected direction of color change.
+
+Recommendations must be calculated from the actual pigment model and color difference.
+
+Never present invented scientific calculations as verified measurements.
+
+12. Performance and Quality
+
+The application must:
+
+- Load quickly.
+- Work smoothly on low-end Android phones.
+- Avoid unnecessary animations.
+- Avoid excessive memory consumption.
+- Optimize Canvas rendering.
+- Avoid blocking the main thread with expensive calculations.
+- Handle missing browser capabilities gracefully.
+- Include proper error handling.
+- Have no broken navigation.
+- Have no JavaScript console errors.
+
+Optimize all assets and dependencies.
+
+13. SEO and Accessibility
+
+Implement:
+
+- Semantic HTML.
+- Appropriate page titles.
+- Meta descriptions.
+- Open Graph metadata.
+- Sitemap.
+- Robots.txt.
+- Structured data where appropriate.
+- Accessible color contrast.
+- Keyboard navigation.
+- Descriptive button labels.
+- Appropriate image alternatives.
+
+Support the Arabic and English versions properly.
+
+14. GitHub Deployment
+
+GitHub Pages is the only required hosting platform.
+
+Configure the repository for deployment.
+
+Requirements:
+
+1. Inspect existing GitHub Pages settings and workflows.
+2. Create or repair the GitHub Actions deployment workflow.
+3. Configure correct asset paths.
+4. Support deployment from the repository's GitHub Pages environment.
+5. Ensure refresh and direct navigation work.
+6. Avoid absolute paths that break project-site deployments.
+7. Verify the production build.
+8. Verify that all static assets load correctly.
+9. Verify PWA installation and offline behavior.
+10. Commit and push all changes to the existing repository.
+
+Do not claim deployment succeeded unless it has actually been verified.
+
+If a GitHub Pages setting requires manual authorization, clearly identify the exact setting and leave all repository-side configuration ready.
+
+15. Mandatory Testing
+
+Before declaring the project complete, test:
+
+- Initial application loading.
+- Pigment selection.
+- Fractional drop quantities.
+- Mixing calculations.
+- Manual mixing.
+- Automatic mixing.
+- Undo and reset.
+- Color matching calculations.
+- Custom HEX targets.
+- Image upload and pixel sampling.
+- Daily challenge progression.
+- Local persistence.
+- Export and import.
+- Language switching.
+- Arabic RTL.
+- Mobile responsiveness.
+- Offline functionality.
+- Production deployment paths.
+
+Fix all critical errors.
+
+Do not substitute mock interfaces for working functionality.
+
+16. Development Strategy
+
+Work in these stages:
+
+Stage 1 — Repository Audit
+
+- Inspect every relevant existing file.
+- Identify the framework and architecture.
+- Identify existing functionality.
+- Identify potential conflicts.
+- Establish the implementation plan.
+
+Stage 2 — Core Application
+
+- Build the interface.
+- Implement pigment selection.
+- Implement the mixing engine.
+- Build the interactive palette.
+
+Stage 3 — Game Mechanics
+
+- Implement challenges.
+- Implement scoring.
+- Implement daily and unlimited modes.
+- Implement custom color matching.
+
+Stage 4 — Advanced Tools
+
+- Implement image sampling.
+- Implement color atlas.
+- Implement saved recipes.
+- Implement progress and achievements.
+
+Stage 5 — Polish
+
+- Add animations.
+- Add responsive layouts.
+- Add Arabic and English.
+- Add PWA and offline support.
+
+Stage 6 — Testing and Deployment
+
+- Run tests.
+- Fix issues.
+- Build the production version.
+- Configure GitHub Pages.
+- Commit and push changes.
+- Verify deployment.
+
+17. Strict Rules
+
+- Never provide partial code as a substitute for implementation.
+- Never invent completed features.
+- Never leave important buttons nonfunctional.
+- Never use fake leaderboard entries.
+- Never simulate online multiplayer without a real backend.
+- Never introduce paid dependencies.
+- Never require API keys.
+- Never overwrite existing project files without inspecting them.
+- Never remove working features unnecessarily.
+- Never create unnecessary files.
+- Never leave TODO placeholders for essential functionality.
+- Never stop after building only the interface.
+
+If a feature cannot be implemented reliably using static hosting, implement the best honest local alternative and document the limitation.
+
+18. Final Report
+
+After completing the work, provide:
+
+1. Repository audit summary.
+2. Architecture and technology choices.
+3. Complete feature implementation list.
+4. Files created and modified.
+5. Tests performed and their actual results.
+6. Git commit identifier.
+7. Deployment status.
+8. Remaining limitations, if any.
+
+Final objective:
+
+Deliver a complete, polished, original color mixing and matching application that provides a genuinely interactive experience comparable to the reference website, runs directly from GitHub Pages, works beautifully on Android phones, and requires no paid infrastructure or manual code installation.
