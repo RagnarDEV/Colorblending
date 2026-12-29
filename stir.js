@@ -26,4 +26,21 @@ if(travel>=40){travel=0;send('pointerup',e);send('pointerdown',e);if(!buzzed&&pa
 function end(e){if(!e.isTrusted||e.pointerId!==id)return;id=null;idle=0;knife.classList.remove('following','active');if(e.type==='pointercancel')send('pointerup',e)}
 canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);
 const picker=document.getElementById('imageCanvas');if(picker)picker.ontouchend=null;
+
+// Fair scoring: no repeat scoring of a daily target, no scoring an auto-matched mix.
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
+const say=(ar,en)=>{const el=document.getElementById('toast');el.textContent=document.documentElement.lang==='ar'?ar:en;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)};
+document.addEventListener('click',e=>{const hit=s=>e.target.closest(s);
+if(hit('#autoBtn'))put('cb-assisted','1');
+if(hit('#clearBtn,#newChallenge,#startEndless,[data-endhex]'))put('cb-assisted',null);
+if(hit('#newChallenge,.nav-item[data-view="challenge"]'))put('cb-scored',null);
+if(hit('#scoreBtn')){const key=new Date().toISOString().slice(0,10)+document.getElementById('targetHex').textContent,daily=get('cb-mode')==='daily';
+if(get('cb-assisted')){e.stopPropagation();say('المطابقة التلقائية لا تُقيَّم. أفرغ الطبق وامزج بنفسك.','Auto-matched mixes are not scored. Clear and mix it yourself.')}
+else if(daily&&get('cb-scored')===key){e.stopPropagation();say('قيّمت هذا الهدف. اضغط «تحدٍ جديد».','Already scored. Press New challenge.')}
+else if(daily)put('cb-scored',key)}},true);
+
+// Returning to the lab keeps the current target and challenge mode.
+const showLab=()=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-lab'));document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view==='lab'));scrollTo({top:0});dispatchEvent(new Event('resize'))};
+document.addEventListener('click',e=>{if(e.target.closest('.nav-item[data-view="lab"]')){e.stopPropagation();showLab()}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){e.stopPropagation();showLab()}},true);
 })();
